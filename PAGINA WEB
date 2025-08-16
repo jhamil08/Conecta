@@ -1,0 +1,67 @@
+import React from "react";
+
+const productos = [
+  {
+    id: 1,
+    nombre: "Luz Inteligente WiFi",
+    descripcion: "Controla la iluminación desde tu celular o asistente virtual.",
+    precio: "$25",
+    imagen: "https://i.ibb.co/zXfH1ht/luces.jpg"
+  },
+  {
+    id: 2,
+    nombre: "Cerradura Inteligente",
+    descripcion: "Accede a tu hogar con huella, app o clave.",
+    precio: "$120",
+    imagen: "https://i.ibb.co/SJ7VdG0/cerradura.jpg"
+  },
+  {
+    id: 3,
+    nombre: "Cámara de Seguridad Smart",
+    descripcion: "Monitorea tu hogar en tiempo real desde tu celular.",
+    precio: "$65",
+    imagen: "https://i.ibb.co/ZfYy60s/camara.jpg"
+  },
+  {
+    id: 4,
+    nombre: "Sensor de Movimiento",
+    descripcion: "Detecta movimiento y envía alertas instantáneas.",
+    precio: "$30",
+    imagen: "https://i.ibb.co/6syv3wK/sensor.jpg"
+  }
+];
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-gray-100">
+      {/* Header */}
+      <header className="bg-indigo-900 text-white p-6 text-center shadow-lg">
+        <h1 className="text-3xl font-bold">Catálogo de Domótica</h1>
+        <nav className="mt-2 space-x-6">
+          <a href="#" className="hover:text-yellow-400">Inicio</a>
+          <a href="#catalogo" className="hover:text-yellow-400">Catálogo</a>
+          <a href="#contacto" className="hover:text-yellow-400">Contacto</a>
+        </nav>
+      </header>
+
+      {/* Catálogo */}
+      <section id="catalogo" className="p-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        {productos.map(producto => (
+          <div key={producto.id} className="bg-white rounded-2xl shadow-md p-5 hover:shadow-xl transition duration-300">
+            <img src={producto.imagen} alt={producto.nombre} className="rounded-xl w-full h-48 object-cover" />
+            <h3 className="mt-4 text-xl font-semibold text-gray-800">{producto.nombre}</h3>
+            <p className="text-gray-600 mt-2">{producto.descripcion}</p>
+            <p className="text-indigo-800 font-bold text-lg mt-3">{producto.precio}</p>
+            <button className="mt-4 bg-indigo-900 text-white px-4 py-2 rounded-xl hover:bg-indigo-700 transition">Agregar al carrito</button>
+          </div>
+        ))}
+      </section>
+
+      {/* Footer */}
+      <footer id="contacto" className="bg-indigo-900 text-white text-center p-6 mt-10">
+        <p>Contacto: info@domotica.com | WhatsApp: +51 999 999 999</p>
+        <p>Síguenos en redes sociales</p>
+      </footer>
+    </div>
+  );
+}
